@@ -10,44 +10,44 @@ const { startConsumer } = require('./consumer');
 // ---------- Языковые ресурсы ----------
 const strings = {
   ru: {
-    welcome: (name) => `Привет, ${name}! 👋\n\nЯ проведу небольшой опрос. Отвечай на вопросы, и в конце я покажу результат.`,
-    askName: '📝 Как тебя зовут?',
+    welcome: (name) => `Привет, ${name}! \n\nЯ проведу небольшой опрос. Отвечай на вопросы, и в конце я покажу результат.`,
+    askName: 'Как тебя зовут?',
     askAge: 'Сколько тебе лет?',
     askGender: 'Укажи свой пол:',
     askCity: 'Из какого ты города?',
     askHobby: 'Расскажи о своём хобби (одним предложением)',
     askColor: 'Какой твой любимый цвет?',
     thanks: (data) => {
-      return `✅ **Спасибо за участие в опросе!**\n\n`
-        + `👤 Имя: ${data.name}\n`
-        + `📅 Возраст: ${data.age}\n`
-        + `🚻 Пол: ${data.gender}\n`
-        + `🏙 Город: ${data.city}\n`
-        + `🎨 Любимый цвет: ${data.color}\n`
-        + `💡 Хобби: ${data.hobby}`;
+      return `**Спасибо за участие в опросе!**\n\n`
+        + `Имя: ${data.name}\n`
+        + `Возраст: ${data.age}\n`
+        + `Пол: ${data.gender}\n`
+        + `Город: ${data.city}\n`
+        + `Любимый цвет: ${data.color}\n`
+        + `Хобби: ${data.hobby}`;
     },
     unknown: 'Извини, я не понял. Пожалуйста, ответь на вопрос.',
-    cancel: '❌ Опрос отменён.',
+    cancel: 'Опрос отменён.',
   },
   en: {
-    welcome: (name) => `Hello, ${name}! 👋\n\nI'll conduct a short survey. Answer the questions, and I'll show you the result at the end.`,
-    askName: '📝 What is your name?',
+    welcome: (name) => `Hello, ${name}! \n\nI'll conduct a short survey. Answer the questions, and I'll show you the result at the end.`,
+    askName: 'What is your name?',
     askAge: 'How old are you?',
     askGender: 'What is your gender?',
     askCity: 'What city are you from?',
     askHobby: 'Tell me about your hobby (in one sentence)',
     askColor: 'What is your favorite color?',
     thanks: (data) => {
-      return `✅ **Thanks for participating!**\n\n`
-        + `👤 Name: ${data.name}\n`
-        + `📅 Age: ${data.age}\n`
-        + `🚻 Gender: ${data.gender}\n`
-        + `🏙 City: ${data.city}\n`
-        + `🎨 Favorite color: ${data.color}\n`
-        + `💡 Hobby: ${data.hobby}`;
+      return `**Thanks for participating!**\n\n`
+        + `Name: ${data.name}\n`
+        + `Age: ${data.age}\n`
+        + `Gender: ${data.gender}\n`
+        + `City: ${data.city}\n`
+        + `Favorite color: ${data.color}\n`
+        + `Hobby: ${data.hobby}`;
     },
     unknown: 'Sorry, I didn\'t understand. Please answer the question.',
-    cancel: '❌ Survey cancelled.',
+    cancel: 'Survey cancelled.',
   },
 };
 
@@ -88,7 +88,7 @@ surveyScene.on('text', async (ctx) => {
     case 'age':
       const age = parseInt(ctx.message.text);
       if (isNaN(age) || age < 1 || age > 120) {
-        await ctx.reply('❌ Пожалуйста, введи корректный возраст (число от 1 до 120).');
+        await ctx.reply('Пожалуйста, введи корректный возраст (число от 1 до 120).');
         return;
       }
       state.age = age;
@@ -155,7 +155,7 @@ surveyScene.on('text', async (ctx) => {
         { parse_mode: 'Markdown' }
       );
       await ctx.reply(
-        'Спасибо! 😊\nТы можешь пройти опрос ещё раз — просто напиши /start',
+        'Спасибо! \nТы можешь пройти опрос ещё раз — просто напиши /start',
         Markup.removeKeyboard()
       );
       await ctx.scene.leave();
@@ -197,7 +197,7 @@ bot.start(async (ctx) => {
       timestamp: new Date().toISOString(),
     });
   } catch (err) {
-    console.error('⚠️ RabbitMQ недоступен, продолжаем без него:', err.message);
+    console.error('RabbitMQ недоступен, продолжаем без него:', err.message);
     // Не прерываем работу бота, если RabbitMQ упал
   }
 
@@ -208,7 +208,7 @@ bot.start(async (ctx) => {
 // ---------- Команда /help ----------
 bot.help(async (ctx) => {
   await ctx.reply(
-    '🤖 **Помощь**\n\n' +
+    '**Помощь**\n\n' +
       'Я бот для проведения опросов.\n' +
       '• /start — начать опрос\n' +
       '• /cancel — отменить опрос\n' +
@@ -222,16 +222,16 @@ bot.help(async (ctx) => {
   try {
     // 1. Запускаем бота
     await bot.launch();
-    console.log('✅ Бот для опросов запущен!');
+    console.log('Бот для опросов запущен!');
 
     // 2. Подключаемся к RabbitMQ (после запуска бота)
     try {
       await connect();
-      console.log('✅ RabbitMQ подключён');
+      console.log('RabbitMQ подключён');
 
       // 3. Слушаем очередь уведомлений
       startConsumer('notifications', async (data) => {
-        console.log('📥 Получено уведомление:', data);
+        console.log('Получено уведомление:', data);
         if (data.userId && data.text) {
           try {
             await bot.telegram.sendMessage(data.userId, data.text);
@@ -241,11 +241,11 @@ bot.help(async (ctx) => {
         }
       });
     } catch (err) {
-      console.error('⚠️ RabbitMQ не подключён, бот работает без него:', err.message);
+      console.error('RabbitMQ не подключён, бот работает без него:', err.message);
       // Бот продолжит работать даже без RabbitMQ
     }
   } catch (err) {
-    console.error('❌ Ошибка запуска бота:', err);
+    console.error('Ошибка запуска бота:', err);
     process.exit(1);
   }
 })();
