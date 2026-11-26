@@ -13,7 +13,7 @@ async function sendToQueue(queue, message) {
     persistent: true,
   });
   
-  console.log(`📤 [→ ${queue}]`, message);
+  console.log(`[→ ${queue}]`, message);
 }
 
 // Универсальная функция публикации через exchange (для fanout/topic)
@@ -28,7 +28,7 @@ async function publish(exchange, routingKey, message) {
     { persistent: true }
   );
   
-  console.log(`📤 [→ ${exchange}/${routingKey}]`, message);
+  console.log(`[→ ${exchange}/${routingKey}]`, message);
 }
 
 module.exports = { sendToQueue, publish };
